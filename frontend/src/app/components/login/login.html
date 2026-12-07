@@ -1,0 +1,58 @@
+<section class="min-vh-100 d-flex align-items-center gradient-form" style="background-color: #eee;">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+        <div class="card rounded-3 text-black">
+          <div class="row g-0">
+            <div class="col-12">
+              <div class="card-body p-md-5 mx-md-4">
+
+                <div class="text-center">
+                  <fa-icon [icon]="faListAlt" size="5x" class="text-primary d-block mb-3"></fa-icon>
+                  <h4 class="mt-1 mb-4 pb-1">Welcome To Task Manager</h4>
+                  <p>Please login to your account</p>
+
+                </div>
+
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+                  <div class="mb-4">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" class="form-control" formControlName="username"
+                      placeholder="Phone number or email address" autocomplete="username"
+                      [class.is-invalid]="loginForm.controls.username.invalid && loginForm.controls.username.touched" />
+                    @if (loginForm.controls.username.invalid && loginForm.controls.username.touched) {
+                      <div class="invalid-feedback">Username is required.</div>
+                    }
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-control" formControlName="password"
+                      autocomplete="current-password"
+                      [class.is-invalid]="loginForm.controls.password.invalid && loginForm.controls.password.touched" />
+                    @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+                      <div class="invalid-feedback">Password is required.</div>
+                    }
+                  </div>
+
+                  <div class="text-center pt-1 mb-5 pb-1">
+                    <button class="btn btn-primary w-100 mb-3" type="submit">Log in</button>
+                    <!-- <a class="text-muted" href="#!">Forgot password?</a> -->
+                  </div>
+
+                  <!-- <div class="d-flex align-items-center justify-content-center pb-4">
+                    <p class="mb-0 me-2">Don't have an account?</p>
+                    <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-outline-danger">Create new</button>
+                  </div> -->
+
+                </form>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
